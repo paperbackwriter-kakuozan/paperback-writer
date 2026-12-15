@@ -60,8 +60,13 @@ async function renderCalendar() {
   if (!img) return;
   try {
     const data = await microcmsGet('calendar');
-    const url = Array.isArray(data.contents) ? data.contents[0]?.image?.url : data.image?.url;
-    if (url) img.src = url;
+    const image = Array.isArray(data.contents) ? data.contents[0]?.image : data.image;
+    if (!image?.url) return;
+    img.src = image.url;
+    // 枠の縦横比を画像に合わせる（縦長のカレンダーでも余白が出ないように）
+    if (image.width && image.height) {
+      img.closest('.crate--calendar').style.aspectRatio = `${image.width} / ${image.height}`;
+    }
   } catch (err) {
     console.error('営業カレンダーの取得に失敗しました', err);
   }
