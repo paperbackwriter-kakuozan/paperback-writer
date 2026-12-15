@@ -1,7 +1,7 @@
 // microCMS連携：おすすめ本（books.html）・営業カレンダー画像（index.html）の動的取得
 // 読み取り専用（GET）のAPIキーのみ使用。該当要素が無いページでは何もしない。
-const MICROCMS_DOMAIN = 'paperbackwriter.microcms.io';
-const MICROCMS_API_KEY = 'r2lOtu74fmKa7v9jJ7xWUcu37Jt2ytt5SvJM';
+const MICROCMS_DOMAIN = 'paperbackwriter-kakuozan.microcms.io';
+const MICROCMS_API_KEY = 'tnmidr8EN67oeKcDjNMRmCg1UXuedLp6fgZW';
 
 async function microcmsGet(path) {
   const res = await fetch(`https://${MICROCMS_DOMAIN}/api/v1/${path}`, {
